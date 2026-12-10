@@ -1,1 +1,2 @@
 # counterphish
+This project will create a backend system for inspecting suspicious .eml files for phishing attempts to integrate with an Outlook addon that can reliably detect phishing attempts, or at least when to inform the IT team to do a more thorough inspection.
