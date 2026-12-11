@@ -6,7 +6,7 @@ from app.links import Finding
 
 # Characters that take up no space or almost none. Spammers insert them inside words
 # ("Cred<hair space>it") so keyword filters no longer match, while people still read the word.
-INVISIBLE = set("­  ​‌‍‎‏⁠﻿")
+INVISIBLE = set("\u00ad\u200a\u2009\u200b\u200c\u200d\u200e\u200f\u2060\ufeff")
 
 
 def normalise(text: str) -> str:
@@ -15,7 +15,7 @@ def normalise(text: str) -> str:
     for ch in text:                             # look at every character
         if ch in INVISIBLE:
             continue                            # delete invisible characters, rejoining split words
-        if unicodedata.category(ch) == "Zs" and ch not in "  ":
+        if unicodedata.category(ch) == "Zs" and ch not in " \u00a0":
             out.append(" ")                     # exotic space characters become a normal space
         else:
             out.append(ch)                      # everything else is kept as is
@@ -25,7 +25,7 @@ def normalise(text: str) -> str:
 def count_odd_chars(text: str) -> int:
     """Count invisible or exotic-space characters. A no-break space (U+00A0) is common in real mail, so it's excluded."""
     return sum(1 for ch in text
-               if ch in INVISIBLE or (unicodedata.category(ch) == "Zs" and ch not in "  "))
+               if ch in INVISIBLE or (unicodedata.category(ch) == "Zs" and ch not in " \u00a0"))
 
 
 def check_obfuscation(sender: str, subject: str) -> list[Finding]:

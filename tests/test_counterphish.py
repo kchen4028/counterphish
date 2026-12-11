@@ -59,8 +59,8 @@ def test_api_requires_key_and_works():
 from app.content import check_body, check_obfuscation
 from app.scoring import check_text
 
-SCAM_SUBJECT = "  Jo hn,  It’s here!  View your $1000 Cred it Li mit Offer"
-SCAM_SENDER = '"  C ard Applicatio n" <x@scam.test>'
+SCAM_SUBJECT = "\u200a\u200aJo\u200ahn,\u200a\u2005It\u2019s\u2005here!\u200a\u2005View\u2005your\u2005$1000\u2005Cred\u200ait\u2005Li\u200amit\u2005Offer"
+SCAM_SENDER = '"\u200a\u200aC\u200aard\u2005Applicatio\u200an" <x@scam.test>'
 SCAM_HTML = ('<html><head><style>.a{color:red}</style></head><body>'
              '<a href="https://join.scam.test/a"><img src="https://join.scam.test/1.png"></a>'
              '<img src="https://join.scam.test/p.gif" width="0" height="0" style="display: none!important">'
