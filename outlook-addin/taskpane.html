@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CounterPhish</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+  <h1>CounterPhish</h1>
+  <p id="status" role="status">Loading…</p>
+  <div id="result" hidden>
+    <p id="verdict"></p>
+    <ul id="reasons"></ul>
+    <p id="meta"></p>
+  </div>
+  <button id="again" hidden>Check again</button>
+  <details id="settings">
+    <summary>Settings</summary>
+    <label>API key <input id="key" type="password" autocomplete="off"></label>
+    <button id="save">Save and check</button>
+  </details>
+  <script src="taskpane.js"></script>
+</body>
+</html>

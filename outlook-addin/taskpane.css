@@ -1,0 +1,11 @@
+body { font: 14px/1.45 "Segoe UI", system-ui, sans-serif; margin: 14px; color: #1b1b1b; background: #fff; }
+h1 { font-size: 18px; margin: 0 0 8px; }
+#verdict { padding: 10px 12px; border-radius: 6px; font-weight: 600; }
+#verdict.likely_phishing { background: #fde7e9; color: #8e1016; }
+#verdict.suspicious { background: #fff1d6; color: #6f4400; }
+#verdict.no_strong_signs { background: #eef1f4; color: #33414f; }
+ul { padding-left: 18px; }
+#meta { color: #5c6670; font-size: 12px; }
+input { width: 100%; box-sizing: border-box; margin: 4px 0 8px; font: inherit; }
+button { font: inherit; padding: 4px 12px; }
+details { margin-top: 16px; }

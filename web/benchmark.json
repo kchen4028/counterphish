@@ -1,0 +1,39 @@
+{
+  "runs": [
+    {
+      "name": "Before this change",
+      "phishing_total": 6514,
+      "phishing_flagged": 2138,
+      "detection_rate": 0.32821614983113295,
+      "warned_rate": null,
+      "legit_total": 2008,
+      "legit_flagged": 48,
+      "false_positive_rate": 0.02390438247011952
+    },
+    {
+      "name": "Now",
+      "phishing_total": 6514,
+      "phishing_flagged": 4808,
+      "detection_rate": 0.7381025483573841,
+      "warned_rate": 0.7471599631562788,
+      "legit_total": 2008,
+      "legit_flagged": 40,
+      "false_positive_rate": 0.0199203187250996
+    },
+    {
+      "name": "Now, reading your mail server's authentication header",
+      "phishing_total": 6514,
+      "phishing_flagged": 5145,
+      "detection_rate": 0.7898372735646301,
+      "warned_rate": 0.7956708627571385,
+      "legit_total": 2008,
+      "legit_flagged": 40,
+      "false_positive_rate": 0.0199203187250996
+    }
+  ],
+  "notes": [
+    "Held-out half of rf-peixoto/phishing_pot (no rule was tuned on it).",
+    "Legitimate mail is the SpamAssassin public ham corpus from 2002-2003; expect more false alarms on modern marketing and account mail.",
+    "The legitimate mail has no authentication headers, so the false-alarm cost of that check is not measured."
+  ]
+}

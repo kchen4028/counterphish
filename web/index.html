@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CounterPhish test bench</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<main>
+  <h1>CounterPhish test bench</h1>
+  <p class="muted">Upload .eml files to see what the backend says about each one. Files are checked in memory and not saved.</p>
+
+  <section class="card">
+    <div class="row">
+      <label>API key <input id="key" type="password" autocomplete="off" placeholder="COUNTERPHISH_API_KEY"></label>
+      <label>These files are
+        <select id="label">
+          <option value="">not labelled</option>
+          <option value="phishing">known phishing</option>
+          <option value="legit">known legitimate</option>
+        </select>
+      </label>
+      <label class="check"><input id="trust" type="checkbox"> My mail server received these (read its authentication header)</label>
+    </div>
+    <label id="drop" for="files">Drop .eml files here, or click to choose</label>
+    <input id="files" type="file" accept=".eml,message/rfc822" multiple>
+    <p id="status" role="status" class="muted"></p>
+  </section>
+
+  <section class="card" id="accuracy" hidden>
+    <h2>Accuracy on your labelled files</h2>
+    <div class="stats">
+      <div><strong id="detect">–</strong><span id="detect-n">phishing caught</span></div>
+      <div><strong id="fpr">–</strong><span id="fpr-n">legitimate wrongly flagged</span></div>
+      <div><strong id="acc">–</strong><span id="acc-n">overall correct</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="results" hidden>
+    <div class="row spread"><h2>Results</h2><span><button id="csv">Download CSV</button> <button id="clear">Clear</button></span></div>
+    <div class="scroll"><table>
+      <thead><tr><th>File</th><th>Label</th><th>Verdict</th><th>Score</th><th>Category</th><th>Why</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Measured accuracy</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Version</th><th>Phishing caught</th><th>Legitimate wrongly flagged</th></tr></thead>
+      <tbody id="bench"></tbody>
+    </table></div>
+    <ul id="notes" class="muted"></ul>
+  </section>
+</main>
+<script src="/web/app.js"></script>
+</body>
+</html>

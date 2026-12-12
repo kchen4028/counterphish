@@ -1,0 +1,28 @@
+:root { --bg:#f5f6f8; --card:#fff; --ink:#17202b; --muted:#5d6978; --line:#dde1e7; --accent:#1d5fd1;
+        --bad:#b42318; --warn:#96590a; --ok:#18794e; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12161c; --card:#1b212a; --ink:#e8ecf2; --muted:#9aa6b6; --line:#2e3744; --accent:#7aa8ff;
+          --bad:#ff8a80; --warn:#f0b661; --ok:#6fd3a4; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { margin:0 0 4px; font-size:26px; } h2 { margin:0 0 12px; font-size:17px; }
+.muted { color:var(--muted); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:16px; }
+.row { display:flex; flex-wrap:wrap; gap:16px; align-items:center; } .spread { justify-content:space-between; }
+input, select, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:5px 9px; }
+button { cursor:pointer; }
+#files { position:absolute; opacity:0; width:1px; height:1px; }
+#drop { display:block; margin-top:14px; padding:34px; text-align:center; border:2px dashed var(--line); border-radius:10px; cursor:pointer; }
+#drop.over, #files:focus-visible + p, #drop:hover { border-color:var(--accent); }
+.stats { display:flex; flex-wrap:wrap; gap:32px; } .stats div { display:flex; flex-direction:column; }
+.stats strong { font-size:30px; font-variant-numeric:tabular-nums; } .stats span { color:var(--muted); }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; vertical-align:top; padding:8px 10px; border-top:1px solid var(--line); }
+th { color:var(--muted); font-weight:600; font-size:13px; }
+td .sub { color:var(--muted); font-size:13px; overflow-wrap:anywhere; max-width:320px; }
+.likely_phishing { color:var(--bad); font-weight:600; } .suspicious { color:var(--warn); font-weight:600; }
+.no_strong_signs { color:var(--ok); }
+.wrong { background:color-mix(in srgb, var(--bad) 10%, transparent); }
+ul { padding-left:18px; margin:6px 0; }
